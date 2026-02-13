@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #ff69b4;
+            margin-bottom: 1rem;
+        }
+        .hero h2 {
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            color: #ff1493;
+            margin-bottom: 2rem;
+        }
+        .glow-button {
+            background: rgba(255, 20, 147, 0.8);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            color: #ffffff;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.8);
+            transform: scale(1.05);
+        }
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: float 10s linear infinite;
+        }
+        .heart:nth-child(odd) {
+            animation-delay: -5s;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        section {
+            padding: 5rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            max-width: 600px;
+            width: 100%;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(255, 20, 147, 0.3);
+        }
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ff69b4;
+            transform: translateX(-50%);
+        }
+        .timeline-item .card {
+            margin-left: 2rem;
+        }
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        .reason-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .reason-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+        }
+        .quiz {
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 2rem;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .option-btn {
+            background: rgba(255, 20, 147, 0.8);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .option-btn:hover {
+            background: rgba(255, 20, 147, 1);
+        }
+        .result {
+            display: none;
+            font-size: 2rem;
+            color: #ff69b4;
+            margin-top: 2rem;
+        }
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            animation: confetti-fall 3s linear infinite;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        .final-message {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 800px;
+        }
+        .glowing-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ff1493;
+            text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero h2 { font-size: 1.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .card { padding: 1rem; }
+            .reasons { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts">
+        <div class="heart" style="left: 10%; animation-duration: 8s;">❤️</div>
+        <div class="heart" style="left: 20%; animation-duration: 10s;">💖</div>
+        <div class="heart" style="left: 30%; animation-duration: 12s;">💕</div>
+        <div class="heart" style="left: 40%; animation-duration: 9s;">❤️</div>
+        <div class="heart" style="left: 50%; animation-duration: 11s;">💖</div>
+        <div class="heart" style="left: 60%; animation-duration: 13s;">💕</div>
+        <div class="heart" style="left: 70%; animation-duration: 10s;">❤️</div>
+        <div class="heart" style="left: 80%; animation-duration: 12s;">💖</div>
+        <div class="heart" style="left: 90%; animation-duration: 8s;">💕</div>
+    </div>
+
+    <section id="hero" class="hero">
+        <h1>For My Love ❤️</h1>
+        <h2>Happy Valentine’s Day, My Beautiful</h2>
+        <p>Aku sayang kamu selamanya.</p>
+        <button class="glow-button" onclick="scrollToSection('love-story')">❤️</button>
+    </section>
+
+    <section id="love-story">
+        <h2 class="section-title">Our Love Story 💕</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>When We First Met</h3>
+                    <p>i felt like i'm falling in love with you i'm so luky to have you babe  </p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>Our Favorite Memory</h3>
+                    <p>when you take care of me loving me and give me kisses and let me see your cute pictures It's etched in my heart forever.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>The Moment I Realized I Love You</h3>
+                    <p>When you treat me kindly.I fell in love with your soul.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>Our Future Together</h3>
+                    <p>Hand in hand, we'll build a lifetime of memories, laughter, and endless love.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reasons">
+        <h2 class="section-title">10 Reasons I Love You ❤️</h2>
+        <div class="reasons">
+            <div class="reason-card">1. You treat me kindly and believe in me you are my princes. my wife. my home. my everything</div>
+            <div class="reason-card">2. Your kindness touches my heart.</div>
+            <div class="reason-card">3. Your laughter is my favorite sound.</div>
+            <div class="reason-card">4. You make every day special.</div>
+            <div class="reason-card">5. Your eyes sparkle with love.</div>
+            <div class="reason-card">6. You understand me like no one else.</div>
+            <div class="reason-card">7. Your lov feels like home.</div>
+            <div class="reason-card">8. You inspire me to be better.</div>
+            <div class="reason-card">9. Your love is my greatest treasure.</div>
+            <div class="reason-card">10. I can't imagine life without you.</div>
+        </div>
+    </section>
+
+    <section id="quiz" class="quiz">
+        <h2 class="section-title">What Kind of Couple Are We? 💖</h2>
+        <div id="question1" class="question">
+            <p>What’s our favorite activity together?</p>
+            <div class="options">
+                <button class="option-btn" data-question="1" data-answer="a">Romantic chats</button>
+                <button class="option-btn" data-question="1" data-answer="b">Adventures daily</button>
+                <button class="option-btn" data-question="1" data-answer="c">Cozy nights felling love </button>
+            </div>
+        </div>
+        <div id="question2" class="question" style="display: none;">
+            <p>How do we show affection?</p>
+            <div class="options">
+                <button class="option-btn" data-question="2" data-answer="a">Sweet words</button>
+                <button class="option-btn" data-question="2" data-answer="b">some kisses</button>
+                <button class="option-btn" data-question="2" data-answer="c">Cute photos</button>
+            </div>
+        </div>
+        <div id="question3" class="question" style="display: none;">
+            <p>What’s our dream future?</p>
+            <div class="options">
+                <button class="option-btn" data-question="3" data-answer="a">Soulmates forever</button>
+                <button class="option-btn" data-question="3" data-answer="b">marry me </button>
+                <button class="option-btn" data-question="3" data-answer="c">Building a cozy home with me</button>
+            </div>
+        </div>
+        <div id="result" class="result"></div>
+        <div class="confetti" id="confetti"></div>
+    </section>
+
+    <section id="final-message">
+        <h2 class="section-title">My Love for You</h2>
+        <div class="final-message">
+            <p>My dearest love, every moment with you is a treasure. Kamu adalah segalanya untukku. Your presence fills my life with joy and warmth. Aku bersyukur memilikimu. Together, we create magic, and I promise to love you endlessly.</p>
+        </div>
+        <div class="glowing-text">Forever Yours ❤️</div>
+    </section>
+
+    <script>
+        // Smooth scroll to section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Quiz logic
+        let answers = {};
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const question = btn.dataset.question;
+                const answer = btn.dataset.answer;
+                answers[question] = answer;
+
+                // Hide current question and show next
+                document.getElementById(`question${question}`).style.display = 'none';
+                const nextQuestion = parseInt(question) + 1;
+                if (nextQuestion <= 3) {
+                    document.getElementById(`question${nextQuestion}`).style.display = 'block';
+                } else {
+                    // Calculate result
+                    let result = '';
+                    if (answers['1'] === 'a' && answers['2'] === 'a' && answers['3'] === 'a') {
+                        result = 'Soulmates Forever 💞';
+                    } else if (answers['1'] === 'b' && answers['2'] === 'b' && answers['3'] === 'b') {
+                        result = 'Adventurous Lovers 🌍';
+                    } else {
+                        result = 'Sweet & Cozy Couple ☕';
+                    }
+                    document.getElementById('result').textContent = result;
+                    document.getElementById('result').style.display = 'block';
+                    // Trigger confetti
+                    for (let i = 0; i < 50; i++) {
+                        const piece = document.createElement('div');
+                        piece.className = 'confetti-piece';
+                        piece.style.left = Math.random() * 100 + '%';
+                        piece.style.animationDelay = Math.random() * 3 + 's';
+                        document.getElementById('confetti').appendChild(piece);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
